@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Harbor Skirmish — Seabreeze Island</title>
-<meta name="description" content="Harbor Skirmish: a hand-drawn 3D browser FPS on a tiny curved island. Run, double jump, slide, dash, grapple, and fend off the rabbit invasion.">
+<title>邦布防御 — 六分街保卫战</title>
+<meta name="description" content="邦布防御：手绘风 3D 浏览器第一人称射击。跑酷、二段跳、滑铲、冲刺、钩索，打退一波波涌上六分街的邦布。">
 <style>
 :root {
   --ink: #233D37; --paper: #F4F0D9; --yellow: #F5CE68; --coral: #DB826D; --mint: #8BC5BD; --sea: #278BA8; --shallow: #85DED0;
@@ -156,6 +156,7 @@ body.touch .hud-top { right: 70px; }
 .tbtn.down { background: var(--yellow); transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .tbtn.latched { background: var(--mint); }
 #btnFire { right: 26px; bottom: 96px; width: 92px; height: 92px; background: rgba(245,206,104,.9); font-size: 16px; }
+#btnFire2 { left: 30px; bottom: 96px; width: 84px; height: 84px; background: rgba(245,206,104,.9); font-size: 15px; }
 #btnJump { right: 130px; bottom: 70px; }
 #btnHook { right: 132px; bottom: 150px; }
 #btnDash { right: 40px; bottom: 200px; }
@@ -180,6 +181,18 @@ body.touch #grapplePrompt { font-size: 11px; top: calc(50% + 28px); }
 body.touch #btnRun { left: 26px; bottom: 212px; }
 body.touch .msg { font-size: 20px; }
 body.touch #banner strong { font-size: 40px; }
+/* 矮屏手机：把换弹/换枪挪到左下，避开右下方向键群 */
+@media (max-height: 520px) {
+  #btnReload { left: 30px; right: auto; top: auto; bottom: 14px; width: 52px; height: 52px; font-size: 11px; }
+  #btnWeapon { left: 90px; right: auto; top: auto; bottom: 14px; width: 52px; height: 52px; font-size: 11px; }
+  #btnDash { right: 40px; bottom: 212px; }
+  body.touch #btnRun { left: 150px; right: auto; top: auto; bottom: 14px; width: 52px; height: 52px; font-size: 11px; }
+  /* 弹药卡挪到正下方，避开顶部与右下键群 */
+  body.touch .hud-br { left: 50%; right: auto; bottom: 8px; transform: translateX(-50%); text-align: center; padding: 3px 10px; }
+  body.touch .hud-br .label { font-size: 10px; }
+  body.touch .hud-br .big { font-size: 22px; }
+  body.touch .hud-bl { bottom: auto; top: 92px; }
+}
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
@@ -210,57 +223,57 @@ body.touch #banner strong { font-size: 40px; }
   <!-- ================= MENU ================= -->
   <div id="menu" class="screen">
     <header class="topbar">
-      <div class="brand"><span class="mark">H.</span><span class="wordmark">HARBOR<br>SKIRMISH</span></div>
+      <div class="brand"><span class="mark">邦.</span><span class="wordmark">BANGBOO<br>DEFENSE</span></div>
       <div class="topbtns"><button id="muteBtn" aria-label="Mute" title="Mute">🔊</button><button id="fsBtn" aria-label="Fullscreen" title="Fullscreen">⛶</button></div>
     </header>
     <div class="hero">
-      <h1 class="title"><span class="line" data-text="HARBOR"></span><span class="line" data-text="SKIRMISH!"></span></h1>
-      <div class="kicker">WELCOME TO SEABREEZE</div>
-      <p class="blurb">A sleepy little island.<br>A very unruly rabbit invasion.</p>
-      <button id="playBtn" class="btn-primary">LET’S PLAY <span class="arrow">↗</span></button>
+      <h1 class="title"><span class="line" data-text="BANGBOO"></span><span class="line" data-text="DEFENSE!"></span></h1>
+      <div class="kicker">欢迎回到六分街</div>
+      <p class="blurb">六分街又不太平了。<br>这次是一整条街的邦布。</p>
+      <button id="playBtn" class="btn-primary">开始游戏 <span class="arrow">↗</span></button>
       <div class="hints">
-        <span><kbd>WASD</kbd> move</span><span><kbd>Mouse</kbd> aim &amp; shoot</span><span><kbd>Space</kbd> jump ×2</span><span><kbd>E</kbd> grapple</span>
-        <details><summary>How to play</summary>
+        <span><kbd>WASD</kbd> 移动</span><span><kbd>鼠标</kbd> 瞄准射击</span><span><kbd>空格</kbd> 二段跳</span><span><kbd>E</kbd> 钩索</span>
+        <details><summary>怎么玩</summary>
           <div class="howto">
-            <div><b>WASD</b> Move</div><div><b>Mouse</b> Look &amp; aim</div><div><b>LMB</b> Hold to shoot</div><div><b>RMB</b> Aim down sights</div>
-            <div><b>Shift</b> Sprint</div><div><b>Space</b> Jump / double jump</div><div><b>Q</b> Dash (cooldown)</div><div><b>C / Ctrl</b> Slide</div>
-            <div><b>E hold</b> Grapple a building</div><div><b>E release</b> Let go, keep momentum</div><div><b>Space</b> Leap off the rope</div><div><b>R</b> Reload</div>
-            <div><b>1 / 2 / 3</b> Rifle / Scattergun / Blade</div><div><b>Esc</b> Pause</div>
-            <div>Clear every rabbit to start the next wave. Rooftops are reachable by stairs, bridges and grapple.</div>
+            <div><b>WASD</b> 移动</div><div><b>鼠标</b> 转视角瞄准</div><div><b>左键</b> 按住射击</div><div><b>右键</b> 开镜</div>
+            <div><b>Shift</b> 冲刺</div><div><b>空格</b> 跳跃 / 二段跳</div><div><b>Q</b> 闪身（有冷却）</div><div><b>C / Ctrl</b> 滑铲</div>
+            <div><b>按住 E</b> 钩住建筑</div><div><b>松开 E</b> 放手，保留惯性</div><div><b>空格</b> 蹬绳起跳</div><div><b>R</b> 换弹</div>
+            <div><b>1 / 2 / 3</b> 步枪 / 霰弹 / 纸刃</div><div><b>Esc</b> 暂停</div>
+            <div>清完全部邦布进入下一波。屋顶可以靠楼梯、连桥和钩索上去。</div>
           </div>
         </details>
       </div>
     </div>
-    <div class="corner-br"><strong>SEABREEZE ISLAND</strong><span>Streets below. Rooftops above.</span></div>
-    <div class="footer">SINGLE PLAYER · WAVE SURVIVAL</div>
+    <div class="corner-br"><strong>六分街</strong><span>楼下是街，楼上是屋顶。</span></div>
+    <div class="footer">单人 · 波次生存</div>
   </div>
 
   <!-- ================= HUD ================= -->
   <div id="hud" class="screen" hidden>
     <div class="hud-top">
-      <div class="card"><div class="label">SCORE</div><div class="big" id="score">0</div></div>
-      <div class="card" style="text-align:right"><div class="label" id="wave">WAVE 1</div><div class="big"><span id="left">0</span> <span class="label">RABBITS LEFT</span></div></div>
+      <div class="card"><div class="label">得分</div><div class="big" id="score">0</div></div>
+      <div class="card" style="text-align:right"><div class="label" id="wave">第 1 波</div><div class="big"><span id="left">0</span> <span class="label">剩余邦布</span></div></div>
     </div>
-    <div class="hud-center"><div id="region">MARKET SQUARE</div><div id="speed">0.0 u/s</div></div>
+    <div class="hud-center"><div id="region">六分街</div><div id="speed">0.0 u/s</div></div>
     <button id="pauseBtn" class="iconbtn" aria-label="Pause">❚❚</button>
     <div id="crosshair"><i></i></div>
     <div id="hitmark"></div>
-    <div id="grapplePrompt" hidden>HOLD E TO GRAPPLE</div>
+    <div id="grapplePrompt" hidden>按住 E 钩住</div>
     <div id="msg" class="msg"></div>
     <div id="banner"></div>
     <div class="hud-bl card">
-      <div class="label">HEALTH</div><div class="big" id="hp">100</div>
+      <div class="label">生命</div><div class="big" id="hp">100</div>
       <div class="bar"><i id="hpBar" style="width:100%"></i></div>
-      <div class="label" style="margin-top:6px">DASH <span style="opacity:.6">Q</span></div><div class="bar" style="width:120px;height:7px"><i id="dashBar" style="width:100%"></i></div>
+      <div class="label" style="margin-top:6px">闪身 <span style="opacity:.6">Q</span></div><div class="bar" style="width:120px;height:7px"><i id="dashBar" style="width:100%"></i></div>
     </div>
     <div id="slots">
-      <div class="slot active"><b>1</b>INK RIFLE</div><div class="slot"><b>2</b>SCATTERGUN</div><div class="slot"><b>3</b>PAPER BLADE</div>
+      <div class="slot active"><b>1</b>墨弹步枪</div><div class="slot"><b>2</b>霰弹枪</div><div class="slot"><b>3</b>纸刃</div>
     </div>
     <div class="hud-br card">
-      <div class="label" id="weaponName">INK RIFLE</div>
+      <div class="label" id="weaponName">墨弹步枪</div>
       <div><span class="big" id="ammo">24</span> <span id="reserve">/ 168</span></div>
-      <div id="reloadWrap" hidden><div class="label">RELOADING</div><div class="bar"><i id="reloadBar"></i></div></div>
-      <div id="lowAmmo" hidden>LOW AMMO</div>
+      <div id="reloadWrap" hidden><div class="label">换弹中</div><div class="bar"><i id="reloadBar"></i></div></div>
+      <div id="lowAmmo" hidden>弹药不足</div>
     </div>
     <div id="vignette"></div>
     <div id="fade"></div>
@@ -271,6 +284,7 @@ body.touch #banner strong { font-size: 40px; }
     <div id="touchZone"></div>
     <div id="stick"><div id="knob"></div></div>
     <button class="tbtn" id="btnFire">FIRE</button>
+    <button class="tbtn" id="btnFire2">FIRE</button>
     <button class="tbtn" id="btnJump">JUMP</button>
     <button class="tbtn" id="btnHook">HOOK</button>
     <button class="tbtn" id="btnDash">DASH</button>
@@ -283,36 +297,36 @@ body.touch #banner strong { font-size: 40px; }
   <!-- ================= PAUSE ================= -->
   <div id="pause" class="screen panelScreen" hidden>
     <div class="panel">
-      <h2>PAUSED</h2>
-      <p>The rabbits are waiting politely.</p>
+      <h2>已暂停</h2>
+      <p>邦布们正在外面排队。</p>
       <div class="keys">
         <div><b>WASD</b> move · <b>Shift</b> sprint</div><div><b>Space</b> jump / double jump</div><div><b>Q</b> dash · <b>C</b> slide</div><div><b>E</b> hold to grapple</div>
         <div><b>LMB</b> shoot · <b>RMB</b> aim</div><div><b>R</b> reload · <b>1/2/3</b> weapons</div>
       </div>
-      <div class="row"><button id="resumeBtn" class="btn-primary">RESUME <span class="arrow">↗</span></button><button id="quitBtn" class="btn-secondary">Back to the island</button></div>
+      <div class="row"><button id="resumeBtn" class="btn-primary">继续 <span class="arrow">↗</span></button><button id="quitBtn" class="btn-secondary">回到街上</button></div>
     </div>
   </div>
 
   <!-- ================= DEATH ================= -->
   <div id="death" class="screen panelScreen" hidden>
     <div class="panel">
-      <h2>OVERRUN!</h2>
-      <p>The rabbits have taken Seabreeze. For now.</p>
+      <h2>守不住了</h2>
+      <p>六分街被邦布占领了。暂时。</p>
       <div class="stats">
-        <div class="stat"><div class="label">WAVES</div><div class="big" id="dWaves">1</div></div>
-        <div class="stat"><div class="label">KILLS</div><div class="big" id="dKills">0</div></div>
-        <div class="stat"><div class="label">SCORE</div><div class="big" id="dScore">0</div></div>
+        <div class="stat"><div class="label">波数</div><div class="big" id="dWaves">1</div></div>
+        <div class="stat"><div class="label">击倒</div><div class="big" id="dKills">0</div></div>
+        <div class="stat"><div class="label">得分</div><div class="big" id="dScore">0</div></div>
       </div>
-      <div class="row"><button id="againBtn" class="btn-primary">PLAY AGAIN <span class="arrow">↗</span></button><button id="backBtn" class="btn-secondary">Back to the island</button></div>
+      <div class="row"><button id="againBtn" class="btn-primary">再来一局 <span class="arrow">↗</span></button><button id="backBtn" class="btn-secondary">回到街上</button></div>
     </div>
   </div>
 
   <!-- ================= ERROR ================= -->
   <div id="error" class="screen panelScreen" hidden>
     <div class="panel">
-      <h2>NO HARBOR TODAY</h2>
-      <p id="errMsg">WebGL is not available.</p>
-      <div class="row"><button id="retryBtn" class="btn-primary">RETRY <span class="arrow">↻</span></button></div>
+      <h2>今天不营业</h2>
+      <p id="errMsg">这个浏览器没有开启 WebGL。</p>
+      <div class="row"><button id="retryBtn" class="btn-primary">重试 <span class="arrow">↻</span></button></div>
     </div>
   </div>
 </div>
@@ -558,13 +572,13 @@ function onRoad(x, z) {
 }
 function regionAt(x, y, z) {
   const gy = groundY(x, z);
-  if (x < -26 && z < -18) return 'LIGHTHOUSE QUARTER';
-  if (y - gy > 3.2) return 'ROOFTOPS';
-  if (z > 27) return 'SOUTH HARBOR';
-  if (x * x + z * z < 11 * 11) return 'MARKET SQUARE';
-  if (z < -8) return 'OLD TOWN';
-  if (x > 26) return 'EAST POINT';
-  return 'SEABREEZE STREETS';
+  if (x < -26 && z < -18) return '灯塔区';
+  if (y - gy > 3.2) return '屋顶';
+  if (z > 27) return '南码头';
+  if (x * x + z * z < 11 * 11) return '六分街广场';
+  if (z < -8) return '旧城区';
+  if (x > 26) return '东角';
+  return '六分街';
 }
 
 function buildTerrain() {
@@ -627,7 +641,7 @@ function buildCity(rng) {
   fix(findLot(19, -19, 1, -1), 3, true);
   fix(findLot(-19, 19, 1, 1), 3, true);
   // extra lots
-  lots.push({ x: 0, z: 34, w: 8, d: 4.6, floors: 1, color: 2, flat: false, face: 'z', extra: true, sign: 'HARBOR' });
+  lots.push({ x: 0, z: 34, w: 8, d: 4.6, floors: 1, color: 2, flat: false, face: 'z', extra: true, sign: '六分街' });
   lots.push({ x: 35, z: -6, w: 5, d: 6, floors: 2, color: 3, flat: true, face: 'x', extra: true, sign: 'RADIO' });
   lots.push({ x: -10, z: 36, w: 5, d: 4.5, floors: 1, color: 0, flat: false, face: 'z', extra: true, sign: 'BAIT' });
   lots.push({ x: 12, z: 36, w: 5.5, d: 4.5, floors: 1, color: 7, flat: true, face: 'z', extra: true, sign: 'ICE CREAM' });
@@ -850,7 +864,7 @@ function buildCity(rng) {
   stairList.push(stairs(findLot(-19, 19, -1, -1), 'x+', 1));
   stairList.push(stairs(findLot(19, -19, -1, 1), 'x-', -1));
 
-  // ---- pier (south harbor) ----
+  // ---- 南码头栈桥 ----
   {
     const deckY = 2.4, x = 0, z0 = 43, z1 = 63, cz = (z0 + z1) / 2, len = z1 - z0, anim = [x, deckY - 1, cz, 1.7];
     gb.box(4.4, 0.3, len, x, deckY - 0.15, cz, PAL.wood, { anim, edges: true });
@@ -1376,53 +1390,82 @@ class NavGrid {
 
 // ---------------- enemies ----------------
 const ENEMY_TYPES = {
-  courier: { name: 'Courier', body: 0xF6E7C1, accent: 0xF08A3C, eye: 0x7FE0FF, hp: 42, speed: 4.2, dmg: 8, score: 100, scale: 0.85, bob: 9, earLen: 0.85, earTilt: 0.55, earW: 0.16 },
-  sentry: { name: 'Sentry', body: 0x5FB6B0, accent: 0xE9C15B, eye: 0xFFE27A, hp: 90, speed: 3.4, dmg: 11, score: 160, scale: 1.0, bob: 6, earLen: 1.0, earTilt: 0.05, earW: 0.15, ranged: true },
-  bruiser: { name: 'Bruiser', body: 0xE58A86, accent: 0x2E4A77, eye: 0xFF9BB8, hp: 180, speed: 2.5, dmg: 18, score: 260, scale: 1.3, bob: 4, earLen: 0.55, earTilt: 0.35, earW: 0.26 },
-  sparky: { name: 'Sparky', body: 0xE9C453, accent: 0xB9A6DD, eye: 0xC8FF6A, hp: 30, speed: 5.8, dmg: 6, score: 130, scale: 0.72, bob: 13, earLen: 0.95, earTilt: 0.2, earW: 0.13, hopper: true },
+  // 阿全：灰身体、黄安全帽、绿眼睛，街头巡场的普通邦布
+  aquan: { name: '阿全', body: 0x6E6E6E, belly: 0x585858, accent: 0xF2C230, stripe: 0x3FA8A0, eye: 0xC8E93E, hp: 42, speed: 4.2, dmg: 8, score: 100, scale: 0.85, bob: 9, earLen: 0.6, earTilt: 0.55, earW: 0.17, earY: 1.02, earX: 0.17, earZ: -0.12 },
+  // 左轮布：头顶一把左轮，远程点射
+  zuolun: { name: '左轮布', body: 0x4A3B33, belly: 0x3A2D27, accent: 0xD8412F, stripe: 0xC8CCD0, eye: 0xF5D33C, hp: 90, speed: 3.4, dmg: 11, score: 160, scale: 1.0, bob: 6, earLen: 0.34, earTilt: 0.5, earW: 0.15, earY: 0.99, earX: 0.2, earZ: -0.09, ranged: true },
+  // 格斗布：红身、白腰带、金腕环，近身重拳
+  gedou: { name: '格斗布', body: 0xC0392B, belly: 0xA32E22, accent: 0x2B2B2B, stripe: 0xF4F0D9, eye: 0xF07C1E, hp: 180, speed: 2.5, dmg: 18, score: 260, scale: 1.3, bob: 4, earLen: 0.44, earTilt: 0.42, earW: 0.26, earY: 0.99, earX: 0.21, earZ: -0.06 },
+  // 电击布：黄白机身、头上一根弹簧，一蹦一跳
+  dianji: { name: '电击布', body: 0xF2D230, belly: 0xFBF8EE, accent: 0x9AA3AA, stripe: 0x2E2E2E, eye: 0xBFC8CE, hp: 30, speed: 5.8, dmg: 6, score: 130, scale: 0.72, bob: 13, earLen: 0.9, earTilt: 0.12, earW: 0.12, earY: 1.02, earX: 0.15, earZ: -0.06, hopper: true },
 };
 const ENEMY_GEOS = {};
 function buildEnemyGeo(type) {
   if (ENEMY_GEOS[type]) return ENEMY_GEOS[type];
   const T = ENEMY_TYPES[type];
   const gb = new GeoBuilder(), ink = PAL.ink;
-  // body
-  gb.sphere(0.46, 0, 0.66, 0, T.body, { seg: 10, sy: 1.12 });
-  // belly
-  gb.sphere(0.3, 0, 0.5, 0.2, 0xFBF8EE, { seg: 8, sy: 1.1, sz: 0.8 });
-  // visor
-  gb.box(0.58, 0.3, 0.2, 0, 0.86, 0.36, ink, { edges: false });
-  gb.sphere(0.07, -0.13, 0.87, 0.47, T.eye, { seg: 6 });
-  gb.sphere(0.07, 0.13, 0.87, 0.47, T.eye, { seg: 6 });
-  // arms
-  gb.sphere(0.12, -0.5, 0.55, 0.05, ink, { seg: 6 });
-  gb.sphere(0.12, 0.5, 0.55, 0.05, ink, { seg: 6 });
-  if (type === 'courier') {
-    gb.box(0.7, 0.16, 0.7, 0, 1.05, 0, T.accent, { edges: true }); // scarf
-    gb.box(0.14, 0.4, 0.12, 0.3, 0.9, -0.12, T.accent);
-    gb.box(0.5, 0.55, 0.3, 0, 0.7, -0.45, 0x8B6440, { edges: true }); // backpack
-    gb.box(0.32, 0.12, 0.08, 0, 0.9, -0.62, PAL.paper);
-  } else if (type === 'sentry') {
-    gb.cyl(0.34, 0.4, 0.22, 0, 1.16, 0, T.accent, { seg: 8, edges: true }); // cap
-    gb.cyl(0.02, 0.02, 0.6, 0.22, 1.5, -0.05, ink, { seg: 4 });
-    gb.sphere(0.06, 0.22, 1.8, -0.05, 0xFF6B6B, { seg: 6 });
-    gb.cyl(0.49, 0.49, 0.1, 0, 0.44, 0, T.accent, { seg: 10, open: true }); // belt
-    gb.box(0.2, 0.14, 0.1, 0, 0.44, 0.47, ink);
-    gb.box(0.36, 0.28, 0.2, 0, 0.55, -0.5, 0x3C5E62, { edges: true }); // battery pack
-  } else if (type === 'bruiser') {
-    gb.box(0.36, 0.22, 0.4, -0.5, 0.95, 0, T.accent, { edges: true, rz: 0.2 }); // shoulder pads
-    gb.box(0.36, 0.22, 0.4, 0.5, 0.95, 0, T.accent, { edges: true, rz: -0.2 });
-    gb.box(0.5, 0.42, 0.14, 0, 0.5, 0.42, T.accent, { edges: true }); // chest plate
-    gb.box(0.16, 0.16, 0.16, -0.2, 0.55, 0.5, PAL.yellow); gb.box(0.16, 0.16, 0.16, 0.2, 0.55, 0.5, PAL.yellow);
-    gb.box(0.2, 0.55, 0.3, 0, 0.62, -0.5, T.accent); // spine box
-  } else if (type === 'sparky') {
-    gb.cyl(0.12, 0.12, 0.08, -0.16, 1.06, 0.32, 0x2E2E2E, { seg: 8, rx: Math.PI / 2 }); // goggles
-    gb.cyl(0.12, 0.12, 0.08, 0.16, 1.06, 0.32, 0x2E2E2E, { seg: 8, rx: Math.PI / 2 });
-    gb.cyl(0.09, 0.09, 0.09, -0.16, 1.06, 0.33, T.accent, { seg: 8, rx: Math.PI / 2 }); gb.cyl(0.09, 0.09, 0.09, 0.16, 1.06, 0.33, T.accent, { seg: 8, rx: Math.PI / 2 });
-    gb.box(0.7, 0.1, 0.1, 0, 1.06, 0.0, ink);
-    gb.cyl(0.5, 0.5, 0.09, 0, 0.4, 0, T.accent, { seg: 10, open: true });
-    gb.box(0.18, 0.28, 0.16, 0.1, 0.62, -0.48, PAL.coral, { edges: true }); // battery
-    gb.box(0.05, 0.14, 0.05, 0.1, 0.83, -0.48, ink);
+  // 邦布圆滚滚的身子
+  gb.sphere(0.46, 0, 0.66, 0, T.body, { seg: 12, sy: 1.12 });
+  // 下半身/肚皮
+  gb.sphere(0.3, 0, 0.5, 0.2, T.belly, { seg: 9, sy: 1.1, sz: 0.8 });
+  // 黑色面罩
+  gb.box(0.6, 0.32, 0.22, 0, 0.86, 0.34, ink, { edges: false });
+  // 面罩上的虚线缝线，邦布的标志
+  for (let i = -2; i <= 2; i++) gb.box(0.055, 0.018, 0.02, i * 0.11, 0.705, 0.475, PAL.white);
+  // 两只发光大眼
+  gb.sphere(0.095, -0.145, 0.87, 0.505, T.eye, { seg: 10 });
+  gb.sphere(0.095, 0.145, 0.87, 0.505, T.eye, { seg: 10 });
+  // 小短手
+  gb.sphere(0.115, -0.5, 0.55, 0.05, T.body, { seg: 7 });
+  gb.sphere(0.115, 0.5, 0.55, 0.05, T.body, { seg: 7 });
+  if (type === 'aquan') {
+    // 黄色安全帽 + 帽檐
+    gb.cyl(0.38, 0.47, 0.22, 0, 1.11, 0, T.accent, { seg: 14 });
+    gb.cyl(0.46, 0.5, 0.055, 0, 1.03, 0.12, T.accent, { seg: 14 });
+    gb.cyl(0.12, 0.12, 0.22, 0, 1.0, 0.2, T.accent, { seg: 8, rx: Math.PI / 2 });
+    // 帽子两侧的青色安全条
+    gb.box(0.02, 0.1, 0.34, -0.34, 1.12, 0.0, T.stripe);
+    gb.box(0.02, 0.1, 0.34, 0.34, 1.12, 0.0, T.stripe);
+    // 胸前工牌
+    gb.box(0.2, 0.15, 0.05, -0.15, 0.62, 0.44, PAL.white);
+    gb.box(0.07, 0.07, 0.02, -0.15, 0.62, 0.47, 0xF28C28);
+    // 腰带 + 方扣 + 工具包
+    gb.cyl(0.5, 0.5, 0.11, 0, 0.37, 0, 0x3B3B3B, { seg: 12, open: true });
+    gb.box(0.16, 0.14, 0.06, 0, 0.37, 0.44, 0xC8CCD0);
+    gb.box(0.2, 0.18, 0.13, 0.36, 0.34, 0.16, 0x8A5A34, { edges: true });
+  } else if (type === 'zuolun') {
+    // 头顶那把左轮（整体放大，远看也认得出）
+    gb.box(0.5, 0.32, 0.56, 0, 1.24, 0.1, 0xC8CCD0, { edges: true }); // 枪身
+    gb.cyl(0.19, 0.19, 0.3, 0, 1.3, 0.02, T.accent, { seg: 12, rx: Math.PI / 2 }); // 弹巢
+    gb.box(0.5, 0.1, 0.16, 0, 1.32, 0.02, 0x8A8F94); // 弹巢箍
+    gb.cyl(0.065, 0.065, 0.4, 0, 1.24, 0.56, 0x8A8F94, { seg: 8, rx: Math.PI / 2 }); // 枪管
+    gb.cyl(0.09, 0.09, 0.08, 0, 1.24, 0.78, 0x2E2E2E, { seg: 8, rx: Math.PI / 2 });
+    gb.box(0.18, 0.2, 0.22, 0, 1.0, -0.2, 0x2E2E2E, { edges: true, rx: -0.2 }); // 握把
+    // 背后红色弹匣
+    gb.box(0.4, 0.3, 0.26, 0, 1.02, -0.32, T.accent, { edges: true, rx: -0.28 });
+    // 领口金属圈 + 拉链
+    gb.cyl(0.36, 0.36, 0.06, 0, 0.97, 0, 0x9AA3AA, { seg: 14, open: true });
+    gb.box(0.035, 0.38, 0.02, 0, 0.6, 0.455, 0x9AA3AA);
+  } else if (type === 'gedou') {
+    // 黑腰带 + 白色腰布
+    gb.cyl(0.5, 0.5, 0.12, 0, 0.4, 0, T.accent, { seg: 12, open: true });
+    gb.box(0.3, 0.34, 0.1, -0.12, 0.25, 0.38, T.stripe, { edges: true, rz: 0.12 });
+    gb.box(0.24, 0.28, 0.1, 0.16, 0.23, 0.38, T.stripe, { edges: true, rz: -0.16 });
+    // 腕上金环
+    gb.cyl(0.14, 0.14, 0.1, 0.5, 0.5, 0.05, 0xC9A227, { seg: 10 });
+    // 生气的眉毛，贴在面罩前沿
+    gb.box(0.21, 0.052, 0.05, -0.145, 0.99, 0.512, T.eye, { rz: 0.46 });
+    gb.box(0.21, 0.052, 0.05, 0.145, 0.99, 0.512, T.eye, { rz: -0.46 });
+    // 胸口圆弧纹
+    gb.cyl(0.22, 0.22, 0.02, 0, 0.66, 0.44, T.stripe, { seg: 16, open: true, rx: Math.PI / 2 });
+  } else if (type === 'dianji') {
+    // 胸前闪电
+    gb.box(0.06, 0.19, 0.03, -0.035, 0.74, 0.455, T.body, { rz: 0.5 });
+    gb.box(0.06, 0.19, 0.03, 0.035, 0.59, 0.455, T.body, { rz: 0.5 });
+    // 黑腕带
+    gb.cyl(0.13, 0.13, 0.09, 0.5, 0.52, 0.05, T.stripe, { seg: 8 });
+    // 面罩金属网格
+    for (let i = -1; i <= 1; i++) gb.box(0.02, 0.27, 0.02, i * 0.09, 0.86, 0.45, 0x6E6E6E);
   }
   const geo = gb.build();
   const hull = new THREE.SphereGeometry(0.505, 10, 8); hull.scale(1, 1.12, 1); hull.translate(0, 0.66, 0);
@@ -1434,9 +1477,23 @@ function earGeo(type) {
   if (EAR_GEOS[type]) return EAR_GEOS[type];
   const T = ENEMY_TYPES[type];
   const gb = new GeoBuilder();
-  gb.box(T.earW, T.earLen, 0.08, 0, T.earLen / 2, 0, T.body, { edges: true });
-  gb.box(T.earW * 0.5, T.earLen * 0.7, 0.03, 0, T.earLen / 2 + 0.05, 0.03, type === 'bruiser' ? T.accent : PAL.coral);
-  if (type === 'sparky') gb.box(T.earW + 0.05, 0.08, 0.1, 0, T.earLen * 0.7, 0, PAL.ink);
+  if (type === 'dianji') {
+    // 电击布头顶的弹簧天线（左右各一根，由耳朵挂点镜像放置）
+    for (let i = 0; i < 4; i++) gb.cyl(0.115, 0.115, 0.062, 0, 0.06 + i * 0.088, 0, i % 2 ? 0xE4E8EA : 0xB8BEC4, { seg: 10 });
+    gb.cyl(0.026, 0.026, 0.18, 0, 0.44, 0, 0x6E6E6E, { seg: 6 });
+    gb.sphere(0.1, 0, 0.58, 0, 0x1E1E1E, { seg: 10 });
+  } else {
+    gb.box(T.earW, T.earLen, 0.09, 0, T.earLen / 2, 0, T.body, { edges: true });
+    if (type === 'gedou') {
+      gb.box(T.earW * 0.62, T.earLen * 0.72, 0.03, 0, T.earLen / 2 + 0.02, 0.045, PAL.white);
+      gb.cyl(0.05, 0.05, 0.05, -T.earW * 0.52, 0.07, 0, 0xC9A227, { seg: 6, rz: Math.PI / 2 });
+    } else if (type === 'aquan') {
+      gb.box(T.earW * 0.85, 0.05, 0.1, 0, T.earLen * 0.4, 0.01, T.stripe);
+      gb.box(T.earW * 0.85, 0.05, 0.1, 0, T.earLen * 0.6, 0.01, T.stripe);
+    } else if (type === 'zuolun') {
+      gb.box(T.earW * 0.55, T.earLen * 0.6, 0.03, 0, T.earLen / 2, 0.045, 0x6B5648);
+    }
+  }
   EAR_GEOS[type] = gb.build(); return EAR_GEOS[type];
 }
 const enemyMat = new THREE.MeshLambertMaterial({ vertexColors: true });
@@ -1456,7 +1513,7 @@ class Enemy {
     const h = new THREE.Mesh(hull, hullMat); g.add(h);
     const eg = earGeo(type);
     this.ears = [];
-    for (const s of [-1, 1]) { const e = new THREE.Mesh(eg, enemyMat); e.position.set(s * 0.2, 1.05, -0.05); e.rotation.z = -s * T.earTilt; e.rotation.x = type === 'courier' ? -0.4 : 0; g.add(e); this.ears.push(e); }
+    for (const s of [-1, 1]) { const e = new THREE.Mesh(eg, enemyMat); e.position.set(s * T.earX, T.earY, T.earZ); e.rotation.z = -s * T.earTilt; g.add(e); this.ears.push(e); }
     this.feet = [];
     for (const s of [-1, 1]) { const f = new THREE.Mesh(FOOT_GEO, footMat); f.position.set(s * 0.22, 0.08, 0.05); g.add(f); this.feet.push(f); }
     g.scale.setScalar(0.01);
@@ -1499,7 +1556,7 @@ class Enemy {
     // keep on island
     const rr = Math.hypot(nx, nz); if (rr > ISLAND.shore - 2) { nx *= (ISLAND.shore - 2) / rr; nz *= (ISLAND.shore - 2) / rr; }
     this.pos.x = nx; this.pos.z = nz; this.pos.y = groundY(nx, nz);
-    // hop (sparky) / vertical
+    // hop (dianji) / vertical
     if (T.hopper) { this.hopT -= dt; if (this.hopT <= 0 && this.airY <= 0) { this.vy = 6 + Math.random() * 3; this.hopT = 1.2 + Math.random() * 1.5; } }
     if (this.airY > 0 || this.vy > 0) { this.vy -= 24 * dt; this.airY += this.vy * dt; if (this.airY <= 0) { this.airY = 0; this.vy = 0; } }
     // facing
@@ -1525,7 +1582,7 @@ class Enemy {
     const sq = 1 - bob * 0.5;
     g.scale.set(T.scale * so * (1 + (1 - sq) * 0.5) * (1 + this.hitFlash * 0.12), T.scale * so * sq * (1 + this.hitFlash * 0.12), T.scale * so * (1 + (1 - sq) * 0.5));
     const earSw = Math.sin(this.phase * 1.0) * (0.12 + speed * 0.06);
-    this.ears[0].rotation.x = (this.type === 'courier' ? -0.4 : 0) - earSw; this.ears[1].rotation.x = (this.type === 'courier' ? -0.4 : 0) - earSw * 0.8;
+    this.ears[0].rotation.x = -earSw; this.ears[1].rotation.x = -earSw * 0.8;
     const stepA = Math.sin(this.phase) * Math.min(0.3, speed * 0.07);
     this.feet[0].position.z = 0.05 + stepA; this.feet[1].position.z = 0.05 - stepA;
   }
@@ -1590,9 +1647,9 @@ const Input = {
 };
 
 const WEAPONS = [
-  { id: 'rifle', name: 'INK RIFLE', mag: 24, reserve: 168, rate: 0.085, dmg: 13, spread: 0.012, reload: 1.35, pellets: 1, range: 120, recoil: 0.012, kick: 0.05 },
-  { id: 'shotgun', name: 'SCATTERGUN', mag: 6, reserve: 30, rate: 0.7, dmg: 9, spread: 0.075, reload: 1.9, pellets: 9, range: 22, recoil: 0.045, kick: 0.18 },
-  { id: 'blade', name: 'PAPER BLADE', mag: Infinity, reserve: Infinity, rate: 0.42, dmg: 48, spread: 0, reload: 0, pellets: 1, range: 2.7, melee: true, recoil: 0, kick: 0 },
+  { id: 'rifle', name: '墨弹步枪', mag: 24, reserve: 168, rate: 0.085, dmg: 13, spread: 0.012, reload: 1.35, pellets: 1, range: 120, recoil: 0.012, kick: 0.05 },
+  { id: 'shotgun', name: '霰弹枪', mag: 6, reserve: 30, rate: 0.7, dmg: 9, spread: 0.075, reload: 1.9, pellets: 9, range: 22, recoil: 0.045, kick: 0.18 },
+  { id: 'blade', name: '纸刃', mag: Infinity, reserve: Infinity, rate: 0.42, dmg: 48, spread: 0, reload: 0, pellets: 1, range: 2.7, melee: true, recoil: 0, kick: 0 },
 ];
 
 class Player {
@@ -1927,7 +1984,7 @@ class UI {
   update(dt, g) {
     const p = g.player, w = p.weapon;
     this.el.score.textContent = g.score.toLocaleString('en-US');
-    this.el.wave.textContent = 'WAVE ' + g.wave;
+    this.el.wave.textContent = '第 ' + g.wave + ' 波';
     this.el.left.textContent = g.enemiesLeft();
     this.el.hp.textContent = Math.max(0, Math.ceil(p.hp));
     this.el.hpBar.style.width = clamp(p.hp / p.maxHp * 100, 0, 100) + '%';
@@ -1938,14 +1995,14 @@ class UI {
     this.el.reserve.textContent = w.def.melee ? '' : '/ ' + w.reserve;
     this.el.reloadWrap.hidden = !w.reloading; if (w.reloading) this.el.reloadBar.style.width = (w.reloadT / w.def.reload * 100) + '%';
     this.el.lowAmmo.hidden = w.def.melee || w.reloading || !(w.ammo <= Math.ceil(w.def.mag * 0.25));
-    this.el.lowAmmo.textContent = w.ammo === 0 ? (w.reserve > 0 ? 'PRESS R TO RELOAD' : 'OUT OF AMMO') : 'LOW AMMO';
+    this.el.lowAmmo.textContent = w.ammo === 0 ? (w.reserve > 0 ? '按 R 换弹' : '没有弹药了') : 'LOW AMMO';
     this.el.region.textContent = regionAt(p.pos.x, p.pos.y, p.pos.z);
     this.el.speed.textContent = p.speed.toFixed(1) + ' u/s';
     this.el.slots.querySelectorAll('.slot').forEach((s, i) => s.classList.toggle('active', i === p.wi));
     const G = p.grapple; const cr = this.el.crosshair;
     cr.classList.toggle('grapple', G.can || G.active); cr.classList.toggle('aim', Input.aim);
     if (G.active) { this.el.grapplePrompt.textContent = 'RELEASE E TO LAUNCH · SPACE TO LEAP'; this.el.grapplePrompt.hidden = false; }
-    else if (G.can) { this.el.grapplePrompt.textContent = IS_TOUCH ? 'HOLD HOOK TO GRAPPLE' : 'HOLD E TO GRAPPLE'; this.el.grapplePrompt.hidden = false; }
+    else if (G.can) { this.el.grapplePrompt.textContent = IS_TOUCH ? '按住钩索键钩住' : '按住 E 钩住'; this.el.grapplePrompt.hidden = false; }
     else this.el.grapplePrompt.hidden = true;
     if (this.msgT > 0) { this.msgT -= dt; if (this.msgT <= 0) this.el.msg.classList.remove('show'); }
     if (this.bannerT > 0) { this.bannerT -= dt; if (this.bannerT <= 0) this.el.banner.classList.remove('show'); }
@@ -1965,7 +2022,9 @@ class UI {
       const end = (e) => { if (!pointers.has(e.pointerId)) return; pointers.delete(e.pointerId); b.classList.remove('down'); off && off(e); };
       b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end); b.addEventListener('lostpointercapture', end);
     };
-    holdBtn('btnFire', () => { Input.fire = true; }, () => { Input.fire = false; });
+    const firePointers = new Set();
+    const fireDown = (id) => { const b = $(id); b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); try { b.setPointerCapture(e.pointerId); } catch (x) {} pointers.set(e.pointerId, { role: id }); b.classList.add('down'); firePointers.add(e.pointerId); Input.fire = true; }); const end = (e) => { if (!pointers.has(e.pointerId)) return; pointers.delete(e.pointerId); b.classList.remove('down'); firePointers.delete(e.pointerId); if (firePointers.size === 0) Input.fire = false; }; b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end); b.addEventListener('lostpointercapture', end); };
+    fireDown('btnFire'); fireDown('btnFire2');
     holdBtn('btnJump', () => { Input.jumpQueued = true; });
     holdBtn('btnDash', () => { Input.dashQueued = true; });
     holdBtn('btnSlide', () => { Input.slideQueued = true; });
@@ -2000,7 +2059,7 @@ class UI {
       pointers.delete(e.pointerId);
     };
     zone.addEventListener('pointerup', endZone); zone.addEventListener('pointercancel', endZone); zone.addEventListener('lostpointercapture', endZone);
-    this.clearTouch = () => { pointers.clear(); stickState.id = null; lookState.id = null; Input.clear(); stick.classList.remove('show'); t.querySelectorAll('.down').forEach(b => b.classList.remove('down')); };
+    this.clearTouch = () => { pointers.clear(); firePointers.clear(); stickState.id = null; lookState.id = null; Input.clear(); stick.classList.remove('show'); t.querySelectorAll('.down').forEach(b => b.classList.remove('down')); };
   }
 }
 
@@ -2145,7 +2204,7 @@ class Game {
     this.ui.showScreen('hud'); this.vmRoot.visible = true; Input.clear(); if (this.ui.clearTouch) this.ui.clearTouch();
     if (!REDUCED && this.time - this.popStart < 1.5) { POP.uniforms.uPop.value = 100; for (const s of this.signMeshes) s.m.visible = true; }
     this.requestLock();
-    this.ui.banner('SEABREEZE ISLAND', 'Streets below. Rooftops above.', 2.2);
+    this.ui.banner('六分街', '楼下是街，楼上是屋顶。', 2.2);
   }
   beginPlay() { this.state = 'playing'; this.camera.fov = 78; this.camera.updateProjectionMatrix(); this.nextWave(); }
   pause() {
@@ -2170,12 +2229,12 @@ class Game {
   nextWave() {
     this.wave++; const n = this.wave;
     this.pending = Math.min(40, 6 + (n - 1) * 3); this.spawnT = 0.5;
-    this.ui.banner('WAVE ' + n, n === 1 ? 'The rabbits are coming.' : (this.pending + ' rabbits incoming'), 2.4); this.audio.wave();
+    this.ui.banner('第 ' + n + ' 波', n === 1 ? '邦布开始涌上来了。' : ('还有 ' + this.pending + ' 只邦布'), 2.4); this.audio.wave();
   }
   pickType() {
     const n = this.wave, r = Math.random();
-    const wSentry = n >= 2 ? 0.22 : 0.08, wBruiser = n >= 3 ? 0.14 + n * 0.01 : 0, wSparky = n >= 2 ? 0.2 : 0.05;
-    if (r < wBruiser) return 'bruiser'; if (r < wBruiser + wSentry) return 'sentry'; if (r < wBruiser + wSentry + wSparky) return 'sparky'; return 'courier';
+    const wRanged = n >= 2 ? 0.22 : 0.08, wHeavy = n >= 3 ? 0.14 + n * 0.01 : 0, wLeap = n >= 2 ? 0.2 : 0.05;
+    if (r < wHeavy) return 'gedou'; if (r < wHeavy + wRanged) return 'zuolun'; if (r < wHeavy + wRanged + wLeap) return 'dianji'; return 'aquan';
   }
   spawnEnemy() {
     const p = this.player.pos; const nav = this.nav;
@@ -2191,7 +2250,7 @@ class Game {
     const active = this.enemies.filter(e => e.alive).length;
     if (this.pending > 0 && active < 24) { this.spawnT -= dt; if (this.spawnT <= 0) { this.spawnEnemy(); this.spawnT = 0.35 + Math.random() * 0.4; } }
     if (this.pending === 0 && active === 0) {
-      if (this.waveClearT === 0) { this.waveClearT = 3.2; this.ui.banner('WAVE ' + this.wave + ' CLEARED', 'Health and ammo restocked. Next wave in 3 s.', 3); this.audio.wave(); const p = this.player; p.hp = Math.min(p.maxHp, p.hp + 35); for (const w of p.weapons) { w.reserve = Math.min(w.def.reserve, w.reserve + Math.ceil(w.def.reserve * 0.5)); } this.score += 250 * this.wave; }
+      if (this.waveClearT === 0) { this.waveClearT = 3.2; this.ui.banner('第 ' + this.wave + ' 波清完了', '生命和弹药已补给，3 秒后下一波。', 3); this.audio.wave(); const p = this.player; p.hp = Math.min(p.maxHp, p.hp + 35); for (const w of p.weapons) { w.reserve = Math.min(w.def.reserve, w.reserve + Math.ceil(w.def.reserve * 0.5)); } this.score += 250 * this.wave; }
       else { this.waveClearT -= dt; if (this.waveClearT <= 0) { this.waveClearT = 0; this.nextWave(); } }
     }
   }
@@ -2244,7 +2303,7 @@ class Game {
   killEnemy(e, dir, head) {
     e.alive = false; e.dying = 0.25; this.kills++;
     const pts = Math.round(e.T.score * (head ? 1.5 : 1)); this.score += pts;
-    this.ui.message('RABBIT DOWN  +' + pts + (head ? '  HEADSHOT' : ''), head ? 'head' : ''); this.ui.hitmark(true); this.audio.kill();
+    this.ui.message('击倒  +' + pts + (head ? '  爆头' : ''), head ? 'head' : ''); this.ui.hitmark(true); this.audio.kill();
     const red = new THREE.Color(0xC9302C);
     this.particles.burst(e.pos.x, e.bodyY(), e.pos.z, dir, 26, red, 5, 6, 0.9, 0.2);
     this.decals.add(e.pos.x, e.pos.y, e.pos.z, 0.9 * e.T.scale);
@@ -2401,6 +2460,7 @@ class Game {
     if (!gl) { $('error').hidden = false; $('errMsg').textContent = 'WebGL is not available in this browser. Try a recent Chrome, Edge, Firefox or Safari with hardware acceleration enabled.'; return; }
   } catch (e) { $('error').hidden = false; $('errMsg').textContent = 'WebGL could not be initialized: ' + e.message; return; }
   window.__game = new Game();
+  window.__dbg = { Enemy, ENEMY_TYPES };
 })();
 
 })();
