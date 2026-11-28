@@ -39,7 +39,7 @@ button { font-family: inherit; cursor: pointer; }
 .title .ch:hover { transform: translateY(-10px) rotate(-6deg) scale(1.06); color: var(--coral); }
 .title .ch:nth-child(odd):hover { transform: translateY(-10px) rotate(6deg) scale(1.06); }
 .kicker { font-family: var(--display); font-size: clamp(16px, 1.6vw, 22px); letter-spacing: 4px; margin: 18px 0 8px; color: var(--ink); display: inline-block; background: var(--paper); padding: 4px 12px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-1.5deg); }
-.blurb { font-size: clamp(15px, 1.35vw, 19px); line-height: 1.4; margin: 10px 0 22px; font-weight: 700; text-shadow: 0 0 8px rgba(244,240,217,.95), 0 0 2px rgba(244,240,217,1), 0 1px 0 rgba(255,255,255,.6); }
+.blurb { font-size: clamp(15px, 1.35vw, 19px); line-height: 1.4; margin: 10px 0 22px; font-weight: 700; color: var(--ink); display: block; width: fit-content; background: var(--paper); padding: 6px 12px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
 .btn-primary { font-family: var(--display); font-size: clamp(24px, 2.4vw, 34px); letter-spacing: 2px; background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); padding: 12px 26px 10px; box-shadow: 6px 6px 0 var(--ink); transform: rotate(-1.5deg); transition: transform .14s cubic-bezier(.34,1.56,.64,1), box-shadow .14s, background .14s; display: inline-flex; align-items: center; gap: 12px; }
 .btn-primary .arrow { display: inline-block; font-size: .9em; transition: transform .2s; }
 .btn-primary:hover { transform: rotate(-1.5deg) translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); background: #FFDB7A; }
@@ -209,6 +209,17 @@ body.touch #banner strong { font-size: 40px; }
   .corner-br { right: 18px; bottom: 44px; font-size: 12px; }
   .howto { columns: 1; }
   .hud-top .card .big { font-size: 22px; }
+}
+/* 手机竖握/矮屏横握：标题下移，让开左上品牌标 */
+@media (max-width: 900px) {
+  .topbar { top: 10px; left: 12px; right: 12px; }
+  .brand .mark { font-size: 18px; padding: 1px 6px 0; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); }
+  .brand .wordmark { font-size: 11px; }
+  .hero { top: auto; bottom: 14px; }
+  .title { font-size: clamp(30px, 8.6vw, 44px); }
+  .kicker { font-size: 12px; letter-spacing: 2px; margin: 4px 0 4px; padding: 2px 8px; }
+  .blurb { font-size: 12px; margin: 4px 0 8px; padding: 3px 8px; }
+  #playBtn { padding: 8px 16px; font-size: 16px; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .hero { top: 50%; transform: translateY(-50%); }
