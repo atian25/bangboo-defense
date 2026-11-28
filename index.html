@@ -1581,13 +1581,24 @@ function buildViewModels() {
   const ink = PAL.ink;
   const mk = (fn) => { const gb = new GeoBuilder(); fn(gb); const geo = gb.build(); const eg = gb.buildEdges(); const g = new THREE.Group(); const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true })); g.add(m); if (eg) g.add(new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: ink }))); return g; };
   const rifle = mk(gb => {
-    gb.box(0.09, 0.14, 0.62, 0, 0, -0.1, PAL.paper, { edges: true });
-    gb.box(0.05, 0.05, 0.42, 0, 0.03, -0.55, ink, { edges: true });
-    gb.box(0.07, 0.08, 0.2, 0, 0.09, -0.32, PAL.yellow, { edges: true });
-    gb.box(0.06, 0.2, 0.08, 0, -0.16, 0.02, PAL.coral, { edges: true, rx: 0.2 });
-    gb.box(0.08, 0.12, 0.26, 0, -0.04, 0.32, ink, { edges: true });
-    gb.box(0.05, 0.1, 0.06, 0, -0.1, 0.12, ink, { edges: true });
-    gb.cyl(0.035, 0.035, 0.1, 0, 0.03, -0.78, PAL.yellow, { seg: 8, rx: Math.PI / 2 });
+    // receiver: short and boxy, sits behind the handguard so the silhouette reads as a rifle
+    gb.box(0.065, 0.1, 0.3, 0, -0.01, 0.02, PAL.paper, { edges: true });
+    // top rail + rear sight
+    gb.box(0.042, 0.022, 0.26, 0, 0.048, 0.01, ink, { edges: true });
+    gb.box(0.05, 0.035, 0.03, 0, 0.072, -0.09, PAL.yellow, { edges: true });
+    // handguard around the barrel
+    gb.box(0.052, 0.062, 0.24, 0, -0.012, -0.26, PAL.wood, { edges: true });
+    // thin barrel
+    gb.cyl(0.018, 0.018, 0.34, 0, 0.006, -0.5, ink, { seg: 8, rx: Math.PI / 2 });
+    gb.cyl(0.026, 0.026, 0.055, 0, 0.006, -0.665, PAL.yellow, { seg: 8, rx: Math.PI / 2 });
+    // stock sloping back under the shoulder
+    gb.box(0.05, 0.085, 0.26, 0, -0.045, 0.26, PAL.coral, { edges: true, rx: -0.1 });
+    // pistol grip
+    gb.box(0.046, 0.14, 0.055, 0, -0.115, 0.055, ink, { edges: true, rx: 0.22 });
+    // curved magazine
+    gb.box(0.044, 0.15, 0.085, 0, -0.115, -0.08, PAL.yellow, { edges: true, rx: -0.16 });
+    // trigger guard
+    gb.box(0.038, 0.02, 0.07, 0, -0.088, 0.0, ink, { edges: true });
   });
   const shotgun = mk(gb => {
     gb.box(0.11, 0.13, 0.55, 0, 0, -0.15, PAL.coral, { edges: true });
@@ -2159,7 +2170,7 @@ class Game {
     // view model
     const vmg = this.vm.groups[p.wi];
     const isMelee = !!p.weapon.def.melee;
-    const aimPos = isMelee ? this._v.set(0.34, -0.40, -0.60) : (Input.aim && p.wi !== 2 ? this._v.set(0, -0.16, -0.36) : this._v.set(0.26, -0.22, -0.42));
+    const aimPos = isMelee ? this._v.set(0.34, -0.40, -0.60) : (Input.aim && p.wi !== 2 ? this._v.set(0.02, -0.14, -0.50) : this._v.set(0.32, -0.30, -0.72));
     const sw = p.sway; sw.x = damp(sw.x, -Input.mouseDX * 0.0006, 8, dt); sw.y = damp(sw.y, -Input.mouseDY * 0.0006, 8, dt);
     this.vmSwitch = Math.max(0, (this.vmSwitch || 0) - dt); this.swingT = Math.max(0, (this.swingT || 0) - dt);
     const rl = p.weapon.reloading ? Math.sin(Math.min(1, p.weapon.reloadT / p.weapon.def.reload) * Math.PI) : 0;
