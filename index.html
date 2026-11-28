@@ -1391,11 +1391,11 @@ class NavGrid {
 // ---------------- enemies ----------------
 const ENEMY_TYPES = {
   // 阿全：灰身体、黄安全帽、绿眼睛，街头巡场的普通邦布
-  aquan: { name: '阿全', body: 0x6E6E6E, belly: 0x585858, accent: 0xF2C230, stripe: 0x3FA8A0, eye: 0xC8E93E, hp: 42, speed: 4.2, dmg: 8, score: 100, scale: 0.85, bob: 9, earLen: 0.6, earTilt: 0.55, earW: 0.17, earY: 1.02, earX: 0.17, earZ: -0.12 },
+  aquan: { name: '阿全', body: 0x6E6E6E, belly: 0x585858, accent: 0xF2C230, stripe: 0x3FA8A0, eye: 0xC8E93E, hp: 42, speed: 4.2, dmg: 8, score: 100, scale: 0.85, bob: 9, earLen: 0.30, earTilt: 0.50, earW: 0.46, earY: 1.05, earX: 0.23, earZ: -0.12 },
   // 左轮布：头顶一把左轮，远程点射
-  zuolun: { name: '左轮布', body: 0x4A3B33, belly: 0x3A2D27, accent: 0xD8412F, stripe: 0xC8CCD0, eye: 0xF5D33C, hp: 90, speed: 3.4, dmg: 11, score: 160, scale: 1.0, bob: 6, earLen: 0.34, earTilt: 0.5, earW: 0.15, earY: 0.99, earX: 0.2, earZ: -0.09, ranged: true },
+  zuolun: { name: '左轮布', body: 0x4A3B33, belly: 0x3A2D27, accent: 0xD8412F, stripe: 0xC8CCD0, eye: 0xF5D33C, hp: 90, speed: 3.4, dmg: 11, score: 160, scale: 1.0, bob: 6, earLen: 0.26, earTilt: 0.46, earW: 0.40, earY: 1.03, earX: 0.24, earZ: -0.09, ranged: true },
   // 格斗布：红身、白腰带、金腕环，近身重拳
-  gedou: { name: '格斗布', body: 0xC0392B, belly: 0xA32E22, accent: 0x2B2B2B, stripe: 0xF4F0D9, eye: 0xF07C1E, hp: 180, speed: 2.5, dmg: 18, score: 260, scale: 1.3, bob: 4, earLen: 0.44, earTilt: 0.42, earW: 0.26, earY: 0.99, earX: 0.21, earZ: -0.06 },
+  gedou: { name: '格斗布', body: 0xC0392B, belly: 0xA32E22, accent: 0x2B2B2B, stripe: 0xF4F0D9, eye: 0xF07C1E, hp: 180, speed: 2.5, dmg: 18, score: 260, scale: 1.3, bob: 4, earLen: 0.28, earTilt: 0.40, earW: 0.48, earY: 1.03, earX: 0.25, earZ: -0.06 },
   // 电击布：黄白机身、头上一根弹簧，一蹦一跳
   dianji: { name: '电击布', body: 0xF2D230, belly: 0xFBF8EE, accent: 0x9AA3AA, stripe: 0x2E2E2E, eye: 0xBFC8CE, hp: 30, speed: 5.8, dmg: 6, score: 130, scale: 0.72, bob: 13, earLen: 0.9, earTilt: 0.12, earW: 0.12, earY: 1.02, earX: 0.15, earZ: -0.06, hopper: true },
 };
@@ -2022,8 +2022,7 @@ class UI {
       const end = (e) => { if (!pointers.has(e.pointerId)) return; pointers.delete(e.pointerId); b.classList.remove('down'); off && off(e); };
       b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end); b.addEventListener('lostpointercapture', end);
     };
-    const firePointers = new Set();
-    const fireDown = (id) => { const b = $(id); b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); try { b.setPointerCapture(e.pointerId); } catch (x) {} pointers.set(e.pointerId, { role: id }); b.classList.add('down'); firePointers.add(e.pointerId); Input.fire = true; }); const end = (e) => { if (!pointers.has(e.pointerId)) return; pointers.delete(e.pointerId); b.classList.remove('down'); firePointers.delete(e.pointerId); if (firePointers.size === 0) Input.fire = false; }; b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end); b.addEventListener('lostpointercapture', end); };
+    const fireDown = (id) => { const b = $(id); b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); try { b.setPointerCapture(e.pointerId); } catch (x) {} pointers.set(e.pointerId, { role: id }); b.classList.add('down'); Input.fire = true; }); const end = (e) => { if (!pointers.has(e.pointerId)) return; pointers.delete(e.pointerId); b.classList.remove('down'); Input.fire = false; }; b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end); b.addEventListener('lostpointercapture', end); };
     fireDown('btnFire'); fireDown('btnFire2');
     holdBtn('btnJump', () => { Input.jumpQueued = true; });
     holdBtn('btnDash', () => { Input.dashQueued = true; });
@@ -2059,7 +2058,7 @@ class UI {
       pointers.delete(e.pointerId);
     };
     zone.addEventListener('pointerup', endZone); zone.addEventListener('pointercancel', endZone); zone.addEventListener('lostpointercapture', endZone);
-    this.clearTouch = () => { pointers.clear(); firePointers.clear(); stickState.id = null; lookState.id = null; Input.clear(); stick.classList.remove('show'); t.querySelectorAll('.down').forEach(b => b.classList.remove('down')); };
+    this.clearTouch = () => { pointers.clear(); stickState.id = null; lookState.id = null; Input.clear(); stick.classList.remove('show'); t.querySelectorAll('.down').forEach(b => b.classList.remove('down')); };
   }
 }
 
