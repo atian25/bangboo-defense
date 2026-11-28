@@ -185,7 +185,7 @@ body.touch .hud-bl .big { font-size: 24px; }
 body.touch .hud-br { right: 12px; bottom: 290px; }
 body.touch #ammo { font-size: 26px; }
 body.touch #reloadWrap .bar { width: 100px; }
-body.touch #grapplePrompt { font-size: 11px; top: calc(50% - 132px); z-index: 5; max-width: calc(100vw - 24px); white-space: normal; text-align: center; }
+body.touch #grapplePrompt { font-size: 11px; top: 8px; z-index: 5; max-width: calc(100vw - 24px); white-space: normal; text-align: center; }
 body.touch #btnRun { left: 26px; bottom: 212px; }
 body.touch .msg { font-size: 20px; }
 body.touch #banner strong { font-size: 40px; }
@@ -1617,7 +1617,11 @@ function buildViewModels() {
     gb.tri(-0.006, 0.01, -0.67, 0.006, 0.01, -0.67, 0, 0.07, -0.8, PAL.paper);
     gb.tri(0.006, 0.01, -0.67, -0.006, 0.01, -0.67, 0, 0.07, -0.8, PAL.paper);
   });
-  const bat = mk(gb => {gb.cyl(.03575,.02475,.78,0,.18,-.18,0x343438,{seg:10,rx:-.9,edges:true});gb.cyl(.0396,.0396,.08,0,.379,-.431,0x9EA4A7,{seg:10,rx:-.9});gb.cyl(.0275,.0275,.22,0,.006,.039,0x4D4037,{seg:10,rx:-.9});});
+  const bat = mk(gb => {
+    gb.cyl(.02475,.03575,.78,0,.16,-.30,0x343438,{seg:10,rx:-.62,edges:true});
+    gb.cyl(.0396,.0396,.06,0,.50,-.50,0x9EA4A7,{seg:10,rx:-.62});
+    gb.cyl(.0275,.0275,.20,0,-.05,-.13,0x4D4037,{seg:10,rx:-.62});
+  });
   // muzzle flash
   const flash = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.28), new THREE.MeshBasicMaterial({ color: 0xFFE28A, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
   flash.visible = false; flash.position.set(0, 0.03, -0.85);
@@ -1839,7 +1843,7 @@ class Game {
     scene.fog = new THREE.Fog(0xCE9E86, 150, 320);
     scene.add(buildSky());
     // Broad daylight bounce keeps shaded facades and recessed shopfronts readable.
-    const hemi = new THREE.HemisphereLight(0xFFC79A, 0x6B5D52, 1.15); scene.add(hemi);
+    const hemi = new THREE.HemisphereLight(0xFFC79A, 0x6B6560, 1.65); scene.add(hemi);
     const sun = new THREE.DirectionalLight(0xFFB070, 1.55); sun.position.set(58, 26, -46); sun.castShadow = true;
     sun.shadow.mapSize.set(IS_TOUCH ? 1024 : 2048, IS_TOUCH ? 1024 : 2048);
     const sc = sun.shadow.camera; sc.left = -64; sc.right = 64; sc.top = 64; sc.bottom = -64; sc.near = 10; sc.far = 350; sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.02;
